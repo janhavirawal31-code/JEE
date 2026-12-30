@@ -3,540 +3,162 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ORBIT // JEE Prep Workspace</title>
+    <title>JEE ZEN // Aesthetic Study Hub</title>
+    
+    <!-- Tailwind CSS (Full CDN Script) -->
     <script src="https://tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
+    
+    <!-- KaTeX for crisp Math Formulas -->
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    <script defer src="https://jsdelivr.net"></script>
+    <script defer src="https://jsdelivr.net"></script>
+    
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        obsidian: '#09090b',
-                        surface: '#121215',
-                        borderDark: '#27272a',
-                    }
-                }
-            }
-        }
-    </script>
+
     <style>
         body {
-            transition: background-color 0.3s ease, color 0.3s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #09090b;
+            color: #fafafa;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.16) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(59, 130, 246, 0.12) 0px, transparent 50%);
+            background-attachment: fixed;
         }
-        .glass-card {
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Glassmorphism Bento Card */
+        .bento-card {
+            background: rgba(24, 24, 27, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        /* Custom subtle scrollbar */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #71717a; }
+        .bento-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+        .katex { font-size: 1.05em !important; color: #e4e4e7; }
     </style>
 </head>
-<body class="bg-zinc-50 text-zinc-900 dark:bg-obsidian dark:text-zinc-100 min-h-screen selection:bg-indigo-500 selection:text-white">
+<body class="min-h-screen antialiased selection:bg-violet-500/30 selection:text-violet-200">
 
-    <!-- Top Navigation Bar -->
-    <nav class="sticky top-0 z-50 border-b border-zinc-200 dark:border-borderDark bg-white/80 dark:bg-obsidian/80 glass-card">
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-40 border-b border-white/5 bg-zinc-950/70 backdrop-blur-xl">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white font-bold shadow-lg shadow-indigo-500/20">
-                    <i data-lucide="orbit" class="w-5 h-5"></i>
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-violet-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-violet-500/20">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
                 </div>
-                <span class="font-bold tracking-tight text-lg">ORBIT <span class="text-xs font-mono font-normal px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-500 border border-indigo-500/20 ml-1">JEE '27</span></span>
+                <span class="font-extrabold text-lg tracking-tight">JEE<span class="text-violet-400">ZEN</span></span>
+                <span class="hidden sm:inline-block text-[11px] mono px-2 py-0.5 rounded-full bg-white/5 text-zinc-400 border border-white/10">2027 EDITION</span>
             </div>
 
-            <!-- Navigation Tabs -->
-            <div class="hidden md:flex items-center gap-1 bg-zinc-100 dark:bg-surface p-1 rounded-xl border border-zinc-200 dark:border-borderDark">
-                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all bg-white dark:bg-zinc-800 shadow-sm">Workspace</button>
-                <button onclick="switchTab('formulas')" id="tab-formulas" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all">Formula Vault</button>
-                <button onclick="switchTab('syllabus')" id="tab-syllabus" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all">Syllabus Tracker</button>
+            <!-- Subject Filter Pills -->
+            <div class="flex items-center gap-1.5 bg-zinc-900/90 p-1 rounded-full border border-white/10">
+                <button onclick="filterSubject('all')" id="btn-all" class="sub-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-zinc-950 transition">All</button>
+                <button onclick="filterSubject('Physics')" id="btn-Physics" class="sub-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition">Physics</button>
+                <button onclick="filterSubject('Chemistry')" id="btn-Chemistry" class="sub-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition">Chemistry</button>
+                <button onclick="filterSubject('Maths')" id="btn-Maths" class="sub-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition">Maths</button>
             </div>
-
-            <!-- Right Controls -->
-            <div class="flex items-center gap-3">
-                <button onclick="toggleTheme()" class="p-2 rounded-lg border border-zinc-200 dark:border-borderDark hover:bg-zinc-100 dark:hover:bg-surface transition-colors" title="Toggle Theme">
-                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-zinc-700"></i>
-                </button>
-            </div>
-        </div>
-        <!-- Mobile Nav -->
-        <div class="flex md:hidden border-t border-zinc-200 dark:border-borderDark px-4 py-2 justify-around bg-white dark:bg-obsidian">
-            <button onclick="switchTab('dashboard')" class="text-xs font-medium py-1">Workspace</button>
-            <button onclick="switchTab('formulas')" class="text-xs font-medium py-1">Formula Vault</button>
-            <button onclick="switchTab('syllabus')" class="text-xs font-medium py-1">Syllabus</button>
         </div>
     </nav>
 
     <!-- Main Container -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
 
-        <!-- VIEW 1: BENTO WORKSPACE DASHBOARD -->
-        <div id="view-dashboard" class="space-y-6">
-            <!-- Header Greeting -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <!-- Top Bento Dashboard: Stats, Focus Timer, Search -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            
+            <!-- Welcome & Progress Bento -->
+            <div class="bento-card rounded-3xl p-6 md:col-span-5 flex flex-col justify-between">
                 <div>
-                    <p class="text-xs font-mono uppercase tracking-widest text-indigo-500 mb-1">Focus Mode Active</p>
-                    <h1 class="text-3xl font-bold tracking-tight">Stay locked in.</h1>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-violet-400">Mastery Tracker</span>
+                        <span id="progress-percent" class="mono text-sm font-bold text-white">0%</span>
+                    </div>
+                    <h1 class="text-2xl font-bold mt-2 tracking-tight">Lock in. Your dream IIT awaits.</h1>
+                    <p class="text-zinc-400 text-sm mt-1">Click any chapter card to open crisp revision notes & formula sheets.</p>
                 </div>
-                <div class="text-sm text-zinc-500 dark:text-zinc-400 font-mono" id="live-clock"></div>
+                <div class="mt-6">
+                    <div class="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-violet-500 via-fuchsia-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-zinc-500 mt-2 mono">
+                        <span id="completed-count">0 / 0 Chapters Revised</span>
+                        <button onclick="resetProgress()" class="hover:text-zinc-300 underline">Reset</button>
+                    </div>
+                </div>
             </div>
 
-            <!-- Bento Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                
-                <!-- Card 1: Countdown -->
-                <div class="p-6 rounded-2xl bg-white dark:bg-surface border border-zinc-200 dark:border-borderDark flex flex-col justify-between relative overflow-hidden">
-                    <div class="absolute -right-6 -top-6 w-28 h-28 bg-indigo-500/10 rounded-full blur-2xl"></div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-mono uppercase text-zinc-400">Target: JEE Main Session 1</span>
-                        <i data-lucide="flame" class="w-4 h-4 text-orange-500"></i>
-                    </div>
-                    <div class="my-6">
-                        <div class="text-5xl font-bold font-mono tracking-tighter text-indigo-500" id="days-left">--</div>
-                        <p class="text-sm text-zinc-500 mt-1">Days remaining to exam day</p>
-                    </div>
-                    <div class="flex items-center gap-2 text-xs text-zinc-400">
-                        <label for="target-date">Exam Date:</label>
-                        <input type="date" id="target-date" onchange="updateCountdown()" class="bg-transparent border border-zinc-300 dark:border-zinc-700 rounded px-2 py-0.5 text-zinc-700 dark:text-zinc-300 font-mono">
+            <!-- Aesthetic Pomodoro Focus Timer -->
+            <div class="bento-card rounded-3xl p-6 md:col-span-4 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Deep Work Timer
+                    </span>
+                    <div class="flex gap-1">
+                        <button onclick="setTimerMode(25)" class="text-[11px] mono px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 text-zinc-300">25m</button>
+                        <button onclick="setTimerMode(50)" class="text-[11px] mono px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 text-zinc-300">50m</button>
                     </div>
                 </div>
-
-                <!-- Card 2: Deep Work Pomodoro -->
-                <div class="p-6 rounded-2xl bg-white dark:bg-surface border border-zinc-200 dark:border-borderDark flex flex-col justify-between">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-mono uppercase text-zinc-400">Deep Work Timer</span>
-                        <span id="timer-status" class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 font-mono">READY</span>
-                    </div>
-                    <div class="my-4 text-center">
-                        <div id="pomodoro-display" class="text-5xl font-bold font-mono tracking-tight">50:00</div>
-                        <p class="text-xs text-zinc-500 mt-1">50m Focus / 10m Break</p>
-                    </div>
-                    <div class="flex items-center justify-center gap-2">
-                        <button onclick="startTimer()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition-all flex items-center gap-1.5">
-                            <i data-lucide="play" class="w-3.5 h-3.5"></i> Start
-                        </button>
-                        <button onclick="pauseTimer()" class="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-xs font-medium transition-all">
-                            Pause
-                        </button>
-                        <button onclick="resetTimer()" class="px-3 py-2 rounded-xl border border-zinc-200 dark:border-borderDark hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-medium transition-all">
-                            Reset
-                        </button>
-                    </div>
+                <div class="my-3 text-center">
+                    <div id="timer-display" class="mono text-5xl font-bold tracking-tighter text-white">25:00</div>
                 </div>
-
-                <!-- Card 3: Overall Progress -->
-                <div class="p-6 rounded-2xl bg-white dark:bg-surface border border-zinc-200 dark:border-borderDark flex flex-col justify-between">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-mono uppercase text-zinc-400">Syllabus Mastery</span>
-                        <i data-lucide="trending-up" class="w-4 h-4 text-emerald-500"></i>
-                    </div>
-                    <div class="my-4">
-                        <div class="flex items-baseline gap-2">
-                            <span id="overall-percent" class="text-5xl font-bold font-mono">0%</span>
-                            <span id="overall-count" class="text-xs text-zinc-500 font-mono">(0/0 Chapters)</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-full mt-4 overflow-hidden">
-                            <div id="overall-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
-                        </div>
-                    </div>
-                    <button onclick="switchTab('syllabus')" class="text-xs text-indigo-500 hover:underline flex items-center gap-1 font-medium">
-                        Update chapter progress <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleTimer()" id="timer-toggle-btn" class="flex-1 py-2 rounded-xl bg-white text-zinc-950 font-bold text-xs hover:bg-zinc-200 transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="play" class="w-3.5 h-3.5"></i> Start Session
+                    </button>
+                    <button onclick="resetTimer()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 transition">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                     </button>
                 </div>
+            </div>
 
-                <!-- Card 4: Quick Formula Spotlight (Spans 2 columns) -->
-                <div class="md:col-span-2 p-6 rounded-2xl bg-white dark:bg-surface border border-zinc-200 dark:border-borderDark">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="flex items-center gap-2">
-                            <i data-lucide="sparkles" class="w-4 h-4 text-indigo-500"></i>
-                            <h2 class="font-semibold text-sm">High-Yield Formula Spotlight</h2>
-                        </div>
-                        <button onclick="nextRandomFormula()" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors font-mono">
-                            Shuffle ↻
-                        </button>
-                    </div>
-                    <div id="spotlight-box" class="p-5 rounded-xl bg-zinc-50 dark:bg-obsidian border border-zinc-200 dark:border-borderDark">
-                        <span id="spot-tag" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400">PHYSICS • ELECTROSTATICS</span>
-                        <h3 id="spot-title" class="text-lg font-semibold mt-2">Electric Field on Axis of a Uniformly Charged Ring</h3>
-                        <p id="spot-formula" class="font-mono text-base sm:text-lg text-emerald-500 dark:text-emerald-400 my-3 bg-zinc-100 dark:bg-surface p-3 rounded-lg border border-zinc-200 dark:border-zinc-800">
-                            E = (k · Q · x) / (R² + x²)^(3/2)
-                        </p>
-                        <p id="spot-note" class="text-xs text-zinc-500 dark:text-zinc-400">Tip: Maximum field occurs at x = ± R / √2.</p>
+            <!-- Quick Search & Weightage Filter -->
+            <div class="bento-card rounded-3xl p-6 md:col-span-3 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Quick Find</span>
+                    <div class="relative mt-3">
+                        <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3.5 top-3"></i>
+                        <input type="text" id="search-input" onkeyup="renderChapters()" placeholder="Search formulas, chapters..." 
+                            class="w-full bg-zinc-900/90 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500 transition">
                     </div>
                 </div>
-
-                <!-- Card 5: Scratchpad / Quick Tasks -->
-                <div class="p-6 rounded-2xl bg-white dark:bg-surface border border-zinc-200 dark:border-borderDark flex flex-col">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-mono uppercase text-zinc-400">Daily Target Scratchpad</span>
-                        <span class="text-[10px] text-zinc-500">Auto-saved</span>
-                    </div>
-                    <textarea id="scratchpad" oninput="saveScratchpad()" placeholder="• Solve 30 Rotational Motion PYQs&#10;• Revise Aldol Condensation&#10;• Mock Test Analysis..." class="w-full flex-1 bg-zinc-50 dark:bg-obsidian border border-zinc-200 dark:border-borderDark rounded-xl p-3 text-sm focus:outline-none focus:border-indigo-500 resize-none font-sans leading-relaxed"></textarea>
+                <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-400">
+                    <span>High Weightage Only</span>
+                    <input type="checkbox" id="high-yield-toggle" onchange="renderChapters()" class="accent-violet-500 w-4 h-4 rounded cursor-pointer">
                 </div>
-
             </div>
         </div>
 
-        <!-- VIEW 2: FORMULA VAULT & SHORT NOTES -->
-        <div id="view-formulas" class="hidden space-y-6">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                    <h1 class="text-2xl font-bold tracking-tight">Formula Vault & Revision Notes</h1>
-                    <p class="text-sm text-zinc-500">Curated high-yield formulas, exceptions, and shortcuts.</p>
-                </div>
-                
-                <!-- Search & Subject Filter -->
-                <div class="flex flex-col sm:flex-row gap-3">
-                    <div class="relative">
-                        <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5 text-zinc-400"></i>
-                        <input type="text" id="formula-search" onkeyup="renderFormulas()" placeholder="Search chapter or formula..." class="pl-9 pr-4 py-2 rounded-xl bg-white dark:bg-surface border border-zinc-200 dark:border-borderDark text-sm focus:outline-none focus:border-indigo-500 w-full sm:w-64">
-                    </div>
-                    <div class="flex gap-1 bg-zinc-100 dark:bg-surface p-1 rounded-xl border border-zinc-200 dark:border-borderDark">
-                        <button onclick="filterSubject('ALL')" class="subj-btn px-3 py-1 rounded-lg text-xs font-medium bg-white dark:bg-zinc-800 shadow-sm">All</button>
-                        <button onclick="filterSubject('Physics')" class="subj-btn px-3 py-1 rounded-lg text-xs font-medium text-zinc-500">Physics</button>
-                        <button onclick="filterSubject('Chemistry')" class="subj-btn px-3 py-1 rounded-lg text-xs font-medium text-zinc-500">Chemistry</button>
-                        <button onclick="filterSubject('Maths')" class="subj-btn px-3 py-1 rounded-lg text-xs font-medium text-zinc-500">Maths</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Formula Cards Grid -->
-            <div id="formulas-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <!-- Populated dynamically via JS -->
-            </div>
-        </div>
-
-        <!-- VIEW 3: SYLLABUS TRACKER -->
-        <div id="view-syllabus" class="hidden space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h1 class="text-2xl font-bold tracking-tight">JEE Syllabus Tracker</h1>
-                    <p class="text-sm text-zinc-500">Check off chapters as you finish theory + PYQs. Saved locally in your browser.</p>
-                </div>
-                <button onclick="resetProgress()" class="text-xs text-rose-500 hover:underline self-start sm:self-auto">Reset All Progress</button>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="syllabus-container">
-                <!-- Populated dynamically via JS -->
-            </div>
+        <!-- Chapters Grid -->
+        <div id="chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Injected via JS -->
         </div>
 
     </main>
 
-    <!-- Footer -->
-    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-12 border-t border-zinc-200 dark:border-borderDark text-center text-xs text-zinc-500 font-mono">
-        BUILT FOR JEE ASPIRANTS • OPEN SOURCE ON GITHUB PAGES
-    </footer>
-
-    <script>
-        // --- 1. DATA: FORMULAS & SHORT NOTES (Expandable easily!) ---
-        const formulaDatabase = [
-            // PHYSICS
-            { subject: "Physics", chapter: "Kinematics", title: "Projectile Motion Max Height & Range", formula: "H = (u² sin²θ) / 2g   |   R = (u² sin 2θ) / g", note: "R is max at θ = 45°. R is equal for θ and (90° - θ)." },
-            { subject: "Physics", chapter: "Rotational Motion", title: "Moment of Inertia (Standard Bodies)", formula: "Ring: MR² | Disc: ½MR² | Solid Sphere: ⅖MR² | Hollow Sphere: ⅔MR²", note: "Parallel Axis Theorem: I = I_cm + Md²." },
-            { subject: "Physics", chapter: "Gravitation", title: "Escape & Orbital Velocity", formula: "v_e = √(2GM/R) = √(2gR)   |   v_o = √(GM/R)", note: "v_e = √2 · v_o (for satellite close to Earth's surface)." },
-            { subject: "Physics", chapter: "Thermodynamics", title: "Work Done in Adiabatic Process", formula: "W = (P₁V₁ - P₂V₂) / (γ - 1) = nR(T₁ - T₂) / (γ - 1)", note: "PV^γ = constant. Slope of adiabatic is γ times steeper than isothermal." },
-            { subject: "Physics", chapter: "Electrostatics", title: "Electric Field of Charged Ring (Axis)", formula: "E = (k · Q · x) / (R² + x²)^(3/2)", note: "Field is zero at center (x=0) and max at x = ±R/√2." },
-            { subject: "Physics", chapter: "Current Electricity", title: "Drift Velocity & Current", formula: "I = n · e · A · v_d   |   v_d = (eE / m) · τ", note: "τ is relaxation time. Increases in temperature decrease τ in metals." },
-            { subject: "Physics", chapter: "Magnetism", title: "Biot-Savart Law & Circular Loop", formula: "B_center = μ₀I / 2R   |   B_arc = (μ₀I / 4πR) · θ", note: "θ must always be substituted in radians." },
-            { subject: "Physics", chapter: "Ray Optics", title: "Lens Maker's Formula", formula: "1/f = (μ_rel - 1) · (1/R₁ - 1/R₂)", note: "μ_rel = μ_lens / μ_medium. If μ_medium > μ_lens, converging lens acts as diverging." },
-            { subject: "Physics", chapter: "Modern Physics", title: "Einstein's Photoelectric Equation", formula: "K_max = hν - Φ₀ = eV₀", note: "Stopping potential (V₀) depends on frequency, NOT intensity." },
-
-            // CHEMISTRY
-            { subject: "Chemistry", chapter: "Atomic Structure", title: "de Broglie Wavelength & Bohr Radius", formula: "λ = h / mv = h / √(2m·KE)   |   r_n = 0.529 × (n² / Z) Å", note: "Energy of nth orbit: E_n = -13.6 × (Z² / n²) eV." },
-            { subject: "Chemistry", chapter: "Chemical Bonding", title: "Bond Order & Magnetic Nature", formula: "BO = ½ (N_b - N_a)", note: "O₂ (BO=2, Paramagnetic), N₂ (BO=3, Diamagnetic), B₂ (BO=1, Paramagnetic)." },
-            { subject: "Chemistry", chapter: "Chemical Kinetics", title: "First Order Reaction Integrated Rate", formula: "k = (2.303 / t) log([A]₀ / [A])   |   t₁/₂ = 0.693 / k", note: "Half-life of a first-order reaction is independent of initial concentration." },
-            { subject: "Chemistry", chapter: "Electrochemistry", title: "Nernst Equation at 298K", formula: "E_cell = E°_cell - (0.0591 / n) log Q", note: "At equilibrium, E_cell = 0 and Q = K_c." },
-            { subject: "Chemistry", chapter: "Coordination Compounds", title: "CFSE for Octahedral Complexes", formula: "CFSE = (-0.4 x + 0.6 y) Δ₀ + nP", note: "Strong field ligands (CN⁻, CO, en) cause pairing (Δ₀ > P)." },
-            { subject: "Chemistry", chapter: "Organic: GOC", title: "Acidic Strength Order (Common)", formula: "RSO₃H > RCOOH > H₂CO₃ > Phenol > H₂O > ROH > HC≡CH", note: "-I and -M groups increase acidic strength; +I and +M decrease it." },
-            { subject: "Chemistry", chapter: "Aldehydes & Ketones", title: "Aldol vs Cannizzaro Reaction", formula: "Aldol: Needs α-H (dil. NaOH) | Cannizzaro: No α-H (conc. NaOH)", note: "Cannizzaro is a disproportionation reaction (one alcohol + one acid salt)." },
-
-            // MATHS
-            { subject: "Maths", chapter: "Quadratic Equations", title: "Location of Roots & Sum/Product", formula: "α + β = -b/a   |   αβ = c/a   |   D = b² - 4ac", note: "If both roots > k: D ≥ 0, f(k) > 0 (for a>0), and -b/2a > k." },
-            { subject: "Maths", chapter: "Sequence & Series", title: "AM ≥ GM ≥ HM Inequality", formula: "(a + b)/2 ≥ √(ab) ≥ 2ab/(a + b)", note: "Valid only for positive real numbers. Equality holds when a = b." },
-            { subject: "Maths", chapter: "Complex Numbers", title: "Euler's Form & Cube Roots of Unity", formula: "e^(iθ) = cos θ + i sin θ   |   1 + ω + ω² = 0, ω³ = 1", note: "|z₁ + z₂| ≤ |z₁| + |z₂| (Triangle Inequality)." },
-            { subject: "Maths", chapter: "Conic Sections", title: "Eccentricity & Latus Rectum", formula: "Parabola: e=1, LR=4a | Ellipse: e=√(1 - b²/a²), LR=2b²/a", note: "Hyperbola: e = √(1 + b²/a²). For Rectangular Hyperbola, e = √2." },
-            { subject: "Maths", chapter: "Limits & Continuity", title: "Standard Exponential & Trig Limits", formula: "lim(x→0) (sin x)/x = 1   |   lim(x→0) (1 + x)^(1/x) = e", note: "1^∞ form: lim f(x)^g(x) = e^[lim (f(x)-1)·g(x)]." },
-            { subject: "Maths", chapter: "Definite Integration", title: "King's Property", formula: "∫[a to b] f(x) dx = ∫[a to b] f(a + b - x) dx", note: "Most frequently used property in JEE Main & Advanced definite integrals." },
-            { subject: "Maths", chapter: "Vectors & 3D", title: "Shortest Distance Between Skew Lines", formula: "d = | (a₂ - a₁) · (b₁ × b₂) | / | b₁ × b₂ |", note: "If d = 0, the lines are intersecting/coplanar." }
-        ];
-
-        // --- 2. DATA: FULL JEE CHAPTERS ---
-        const syllabusData = {
-            Physics: [
-                "Units & Dimensions", "Kinematics", "Laws of Motion", "Work, Energy & Power",
-                "Rotational Motion", "Gravitation", "Solids & Fluids", "Thermodynamics & KTG",
-                "Oscillations & Waves", "Electrostatics", "Current Electricity", "Magnetism & Matter",
-                "EMI & Alternating Current", "Ray & Wave Optics", "Modern Physics", "Semiconductors"
-            ],
-            Chemistry: [
-                "Mole Concept", "Atomic Structure", "Chemical Bonding", "Thermodynamics",
-                "Chemical & Ionic Equilibrium", "Redox & Electrochemistry", "Chemical Kinetics",
-                "Solutions", "Periodic Table", "Coordination Compounds", "d & f Block Elements",
-                "GOC & Hydrocarbons", "Haloalkanes & Haloarenes", "Alcohols, Phenols & Ethers",
-                "Aldehydes, Ketones & Acids", "Amines & Biomolecules"
-            ],
-            Maths: [
-                "Sets, Relations & Functions", "Quadratic Equations", "Complex Numbers",
-                "Sequence & Series", "Permutations & Combinations", "Binomial Theorem",
-                "Matrices & Determinants", "Trigonometry", "Straight Lines & Circles",
-                "Conic Sections", "Limits, Continuity & Diff.", "Application of Derivatives",
-                "Indefinite & Definite Integration", "Differential Equations", "Vectors & 3D Geometry", "Probability & Statistics"
-            ]
-        };
-
-        // --- 3. STATE MANAGEMENT ---
-        let currentSubject = 'ALL';
-        let completedChapters = JSON.parse(localStorage.getItem('jee_orbit_syllabus')) || {};
-
-        // --- 4. INITIALIZATION ---
-        window.onload = () => {
-            lucide.createIcons();
-            initClock();
-            initCountdown();
-            initScratchpad();
-            renderFormulas();
-            renderSyllabus();
-            updateOverallStats();
-            nextRandomFormula();
-        };
-
-        // --- 5. NAVIGATION & THEME ---
-        function switchTab(tabName) {
-            ['dashboard', 'formulas', 'syllabus'].forEach(t => {
-                document.getElementById(`view-${t}`).classList.add('hidden');
-                const btn = document.getElementById(`tab-${t}`);
-                if(btn) {
-                    btn.classList.remove('bg-white', 'dark:bg-zinc-800', 'shadow-sm');
-                    btn.classList.add('text-zinc-500');
-                }
-            });
-            document.getElementById(`view-${tabName}`).classList.remove('hidden');
-            const activeBtn = document.getElementById(`tab-${tabName}`);
-            if(activeBtn) {
-                activeBtn.classList.add('bg-white', 'dark:bg-zinc-800', 'shadow-sm');
-                activeBtn.classList.remove('text-zinc-500');
-            }
-        }
-
-        function toggleTheme() {
-            document.documentElement.classList.toggle('dark');
-        }
-
-        // --- 6. CLOCK & COUNTDOWN ---
-        function initClock() {
-            const update = () => {
-                const now = new Date();
-                document.getElementById('live-clock').innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            };
-            update();
-            setInterval(update, 1000);
-        }
-
-        function initCountdown() {
-            const savedDate = localStorage.getItem('jee_target_date') || '2027-01-22';
-            document.getElementById('target-date').value = savedDate;
-            updateCountdown();
-        }
-
-        function updateCountdown() {
-            const targetStr = document.getElementById('target-date').value;
-            localStorage.setItem('jee_target_date', targetStr);
-            const target = new Date(targetStr);
-            const today = new Date();
-            const diff = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
-            document.getElementById('days-left').innerText = diff > 0 ? diff : 0;
-        }
-
-        // --- 7. POMODORO TIMER ---
-        let timerSeconds = 50 * 60;
-        let timerInterval = null;
-
-        function updateTimerDisplay() {
-            const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
-            const secs = (timerSeconds % 60).toString().padStart(2, '0');
-            document.getElementById('pomodoro-display').innerText = `${mins}:${secs}`;
-        }
-
-        function startTimer() {
-            if (timerInterval) return;
-            document.getElementById('timer-status').innerText = 'FOCUSING';
-            document.getElementById('timer-status').className = 'text-xs px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-500 font-mono animate-pulse';
-            timerInterval = setInterval(() => {
-                if (timerSeconds > 0) {
-                    timerSeconds--;
-                    updateTimerDisplay();
-                } else {
-                    clearInterval(timerInterval);
-                    timerInterval = null;
-                    alert("Session complete! Take a 10-minute break.");
-                }
-            }, 1000);
-        }
-
-        function pauseTimer() {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            document.getElementById('timer-status').innerText = 'PAUSED';
-            document.getElementById('timer-status').className = 'text-xs px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 font-mono';
-        }
-
-        function resetTimer() {
-            pauseTimer();
-            timerSeconds = 50 * 60;
-            updateTimerDisplay();
-            document.getElementById('timer-status').innerText = 'READY';
-            document.getElementById('timer-status').className = 'text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 font-mono';
-        }
-
-        // --- 8. SCRATCHPAD & SPOTLIGHT ---
-        function initScratchpad() {
-            document.getElementById('scratchpad').value = localStorage.getItem('jee_scratchpad') || '';
-        }
-
-        function saveScratchpad() {
-            localStorage.setItem('jee_scratchpad', document.getElementById('scratchpad').value);
-        }
-
-        function nextRandomFormula() {
-            const item = formulaDatabase[Math.floor(Math.random() * formulaDatabase.length)];
-            document.getElementById('spot-tag').innerText = `${item.subject.toUpperCase()} • ${item.chapter.toUpperCase()}`;
-            document.getElementById('spot-title').innerText = item.title;
-            document.getElementById('spot-formula').innerText = item.formula;
-            document.getElementById('spot-note').innerText = `Pro Tip: ${item.note}`;
-        }
-
-        // --- 9. FORMULA VAULT RENDERING ---
-        function filterSubject(subj) {
-            currentSubject = subj;
-            document.querySelectorAll('.subj-btn').forEach(btn => {
-                btn.classList.remove('bg-white', 'dark:bg-zinc-800', 'shadow-sm');
-                btn.classList.add('text-zinc-500');
-                if (btn.innerText.toLowerCase() === subj.toLowerCase()) {
-                    btn.classList.add('bg-white', 'dark:bg-zinc-800', 'shadow-sm');
-                    btn.classList.remove('text-zinc-500');
-                }
-            });
-            renderFormulas();
-        }
-
-        function renderFormulas() {
-            const query = document.getElementById('formula-search').value.toLowerCase();
-            const grid = document.getElementById('formulas-grid');
-            grid.innerHTML = '';
-
-            const filtered = formulaDatabase.filter(item => {
-                const matchesSubj = currentSubject === 'ALL' || item.subject === currentSubject;
-                const matchesQuery = item.chapter.toLowerCase().includes(query) || 
-                                     item.title.toLowerCase().includes(query) || 
-                                     item.formula.toLowerCase().includes(query);
-                return matchesSubj && matchesQuery;
-            });
-
-            const badgeColors = {
-                Physics: 'bg-sky-500/10 text-sky-500 border-sky-500/20',
-                Chemistry: 'bg-amber-500/10 text-amber-500 border-amber-500/20',
-                Maths: 'bg-purple-500/10 text-purple-500 border-purple-500/20'
-            };
-
-            filtered.forEach(item => {
-                const card = `
-                    <div class="p-5 rounded-2xl bg-white dark:bg-surface border border-zinc-200 dark:border-borderDark flex flex-col justify-between hover:border-indigo-500/50 transition-all">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${badgeColors[item.subject]}">${item.subject}</span>
-                                <span class="text-xs text-zinc-400 font-mono">${item.chapter}</span>
-                            </div>
-                            <h3 class="font-semibold text-base mb-3">${item.title}</h3>
-                            <div class="p-3 rounded-xl bg-zinc-50 dark:bg-obsidian border border-zinc-200 dark:border-borderDark font-mono text-sm text-emerald-600 dark:text-emerald-400 overflow-x-auto">
-                                ${item.formula}
-                            </div>
-                        </div>
-                        <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
-                            <strong class="text-zinc-700 dark:text-zinc-300">Note:</strong> ${item.note}
-                        </p>
-                    </div>
-                `;
-                grid.innerHTML += card;
-            });
-        }
-
-        // --- 10. SYLLABUS TRACKER RENDERING ---
-        function renderSyllabus() {
-            const container = document.getElementById('syllabus-container');
-            container.innerHTML = '';
-
-            Object.keys(syllabusData).forEach(subject => {
-                const chapters = syllabusData[subject];
-                const doneCount = chapters.filter(ch => completedChapters[`${subject}-${ch}`]).length;
-                const percent = Math.round((doneCount / chapters.length) * 100);
-
-                let listHTML = chapters.map(ch => {
-                    const key = `${subject}-${ch}`;
-                    const isChecked = completedChapters[key] ? 'checked' : '';
-                    return `
-                        <label class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-zinc-50 dark:hover:bg-obsidian cursor-pointer transition-colors">
-                            <input type="checkbox" ${isChecked} onchange="toggleChapter('${key}')" class="w-4 h-4 rounded accent-indigo-600 cursor-pointer">
-                            <span class="text-sm ${isChecked ? 'line-through text-zinc-400' : ''}">${ch}</span>
-                        </label>
-                    `;
-                }).join('');
-
-                container.innerHTML += `
-                    <div class="p-6 rounded-2xl bg-white dark:bg-surface border border-zinc-200 dark:border-borderDark">
-                        <div class="flex items-center justify-between mb-2">
-                            <h2 class="font-bold text-lg">${subject}</h2>
-                            <span class="text-xs font-mono px-2 py-1 rounded-lg bg-indigo-500/10 text-indigo-500">${percent}%</span>
-                        </div>
-                        <div class="w-full h-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-full mb-4 overflow-hidden">
-                            <div class="h-full bg-indigo-500 transition-all duration-300" style="width: ${percent}%"></div>
-                        </div>
-                        <div class="space-y-1 max-h-[420px] overflow-y-auto pr-1">
-                            ${listHTML}
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        function toggleChapter(key) {
-            completedChapters[key] = !completedChapters[key];
-            localStorage.setItem('jee_orbit_syllabus', JSON.stringify(completedChapters));
-            renderSyllabus();
-            updateOverallStats();
-        }
-
-        function updateOverallStats() {
-            let total = 0;
-            let done = 0;
-            Object.keys(syllabusData).forEach(subj => {
-                syllabusData[subj].forEach(ch => {
-                    total++;
-                    if (completedChapters[`${subj}-${ch}`]) done++;
-                });
-            });
-            const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-            document.getElementById('overall-percent').innerText = `${pct}%`;
-            document.getElementById('overall-count').innerText = `(${done}/${total} Chapters)`;
-            document.getElementById('overall-bar').style.width = `${pct}%`;
-        }
-
-        function resetProgress() {
-            if(confirm("Reset all checked chapters?")) {
-                completedChapters = {};
-                localStorage.removeItem('jee_orbit_syllabus');
-                renderSyllabus();
-                updateOverallStats();
-            }
-        }
-    </script>
-</body>
-</html>
+    <!-- Formula & Notes Modal -->
+    <div id="chapter-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="bg-zinc-900 border border-white/10 rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="p-6 border-b border-white/10 flex items-start justify-between gap-4 bg-zinc-950/50">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="modal-subject" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full"></span>
